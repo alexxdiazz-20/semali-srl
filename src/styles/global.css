@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semali, S.R.L. — paleta extraída directamente del logo real:
+     verde #046e1d y azul índigo #1a015f (muestreados con color-picker
+     del logo). El navy de la interfaz se mantiene más azul (menos violeta)
+     para legibilidad en superficies grandes, pero el verde es el exacto
+     del logo. */
+  --color-navy-950: #050f1f;
+  --color-navy-900: #0a1c33;
+  --color-navy-800: #10294a;
+  --color-navy-600: #185fa5;
+  --color-navy-400: #4a8cd0;
+  --color-navy-100: #e6f1fb;
+
+  --color-green-900: #052d0d;
+  --color-green-700: #046e1d;
+  --color-green-500: #1d8a35;
+  --color-green-300: #7ecb8e;
+  --color-green-100: #e5f5e8;
+
+  --color-asphalt-900: #23231f;
+  --color-asphalt-700: #4a4a44;
+  --color-asphalt-300: #b9b7ac;
+
+  --color-cream: #f7f6f2;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-asphalt-900);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

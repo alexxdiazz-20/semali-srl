@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/Boton.astro";
+import TarjetaServicio from "../components/TarjetaServicio.astro";
+import { getCollection } from "astro:content";
+
+const servicios = (await getCollection("servicios")).map((s) => s.data);
+---
+
+<Layout
+  title="Servicios"
+  description="Servicios de Semali, S.R.L.: hidrosiembra, paisajismo, sistemas de riego y jardinería."
+>
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-4xl mx-auto px-5 py-16 text-center">
+      <p class="text-green-300 text-sm font-medium uppercase tracking-wide mb-3">Servicios</p>
+      <h1 class="font-display text-4xl md:text-5xl mb-4">Lo que hacemos</h1>
+      <p class="text-white/80 max-w-xl mx-auto">
+        Especialistas en áreas verdes para grandes proyectos de infraestructura vial, con capacidad
+        de resolver obra complementaria según lo que el proyecto exija.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-5 py-16">
+    <div class="grid md:grid-cols-2 gap-5">
+      {servicios.map((s) => <TarjetaServicio servicio={s} />)}
+    </div>
+
+    <div class="mt-14 text-center">
+      <Boton href="/contacto" icono="ti-clipboard-text" variante="primario" class="!text-white">
+        Solicitar este servicio
+      </Boton>
+    </div>
+  </section>
+</Layout>

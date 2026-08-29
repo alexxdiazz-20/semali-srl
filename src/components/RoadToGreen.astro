@@ -1,0 +1,38 @@
+---
+// Elemento de firma: una vía que se convierte en vegetación — la metáfora
+// literal del negocio (áreas verdes junto a la carretera). Se usa una sola
+// vez por página como divisor, nunca como decoración repetida.
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 1200 120"
+  class={`w-full h-auto ${className}`}
+  preserveAspectRatio="none"
+  role="presentation"
+  aria-hidden="true"
+>
+  <path
+    d="M0,60 C250,10 350,110 600,60 C850,10 950,110 1200,60"
+    fill="none"
+    stroke="#123354"
+    stroke-width="3"></path>
+  <path
+    d="M0,60 C250,10 350,110 600,60 C850,10 950,110 1200,60"
+    fill="none"
+    stroke="#e8f4dc"
+    stroke-width="3"
+    stroke-dasharray="14 14"></path>
+  <g fill="#4a8a1c">
+    <circle cx="640" cy="66" r="5"></circle>
+    <circle cx="720" cy="40" r="7"></circle>
+    <circle cx="810" cy="82" r="6"></circle>
+    <circle cx="900" cy="34" r="8"></circle>
+    <circle cx="990" cy="70" r="6"></circle>
+    <circle cx="1080" cy="46" r="7"></circle>
+    <circle cx="1160" cy="64" r="5"></circle>
+  </g>
+</svg>

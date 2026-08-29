@@ -1,0 +1,53 @@
+---
+interface Props {
+  href: string;
+  variante?: "primario" | "secundario" | "outline";
+  icono?: string;
+  class?: string;
+}
+const { href, variante = "primario", icono, class: className = "" } = Astro.props;
+
+const estilos = {
+  primario: "bg-green-500 text-white hover:bg-green-700",
+  secundario: "bg-white text-navy-900 hover:bg-navy-100",
+  outline: "bg-transparent text-white border border-white/40 hover:border-white hover:bg-white/10",
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    "boton-brillo relative overflow-hidden inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors active:scale-95 duration-150",
+    estilos[variante],
+    className,
+  ]}
+>
+  {icono && <i class={`ti ${icono} text-base`} aria-hidden="true" />}
+  <slot />
+</a>
+
+<style>
+  /* Brillo sutil que recorre el botón al pasar el mouse o al enfocar con teclado */
+  .boton-brillo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 60%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+  }
+  .boton-brillo:hover::after,
+  .boton-brillo:focus-visible::after {
+    transform: translateX(120%);
+  }
+  .boton-brillo:focus-visible {
+    outline: 2px solid #8fc95a;
+    outline-offset: 2px;
+  }
+</style>

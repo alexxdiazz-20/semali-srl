@@ -1,0 +1,81 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { quienesSomos, mision, vision, valores, filosofia, clientes, empresa } from "../data/site";
+---
+
+<Layout title="Nosotros" description="Misión, visión y valores de Semali, S.R.L.">
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-4xl mx-auto px-5 py-16 text-center">
+      <p class="text-green-300 text-sm font-medium uppercase tracking-wide mb-3">Nosotros</p>
+      <h1 class="font-display text-4xl md:text-5xl mb-4">Quiénes somos</h1>
+      <p class="text-white/80 max-w-xl mx-auto">{quienesSomos}</p>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-10">
+    <div class="reveal rounded-2xl bg-white border border-asphalt-300/50 p-8">
+      <i class="ti ti-target-arrow text-3xl text-navy-600 mb-4" aria-hidden="true"></i>
+      <h2 class="font-display text-2xl text-navy-900 mb-3">Misión</h2>
+      <p class="text-asphalt-700">{mision}</p>
+    </div>
+    <div class="reveal rounded-2xl bg-white border border-asphalt-300/50 p-8">
+      <i class="ti ti-telescope text-3xl text-navy-600 mb-4" aria-hidden="true"></i>
+      <h2 class="font-display text-2xl text-navy-900 mb-3">Visión</h2>
+      <p class="text-asphalt-700">{vision}</p>
+    </div>
+  </section>
+
+  <section class="bg-white border-y border-asphalt-300/40">
+    <div class="max-w-5xl mx-auto px-5 py-16">
+      <h2 class="font-display text-3xl text-navy-900 mb-8 text-center">Nuestros valores</h2>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {
+          valores.map((v) => (
+            <div class="reveal rounded-2xl bg-green-100 p-6">
+              <i class="ti ti-check text-2xl text-green-700 mb-2" aria-hidden="true" />
+              <h3 class="font-display text-lg text-navy-900 mb-1">{v.titulo}</h3>
+              <p class="text-sm text-asphalt-700">{v.detalle}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-5 py-16">
+    <h2 class="font-display text-3xl text-navy-900 mb-8 text-center">Nuestra filosofía</h2>
+    <div class="space-y-4">
+      {
+        filosofia.map((f) => (
+          <div class="reveal flex items-start gap-3">
+            <i class="ti ti-leaf text-green-500 mt-1 shrink-0" aria-hidden="true" />
+            <p class="text-asphalt-700">{f}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-5xl mx-auto px-5 py-16">
+      <p class="text-green-300 text-sm font-medium uppercase tracking-wide mb-2 text-center">
+        {empresa.anosExperiencia} en el mercado
+      </p>
+      <h2 class="font-display text-3xl mb-8 text-center">Empresas que han confiado en nosotros</h2>
+      <div class="grid sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+        {
+          clientes.map((c) => (
+            <div class="reveal rounded-xl bg-navy-800 px-4 py-3 text-sm text-white/85 text-center">
+              {c}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal } from "../scripts/reveal";
+    initReveal();
+  </script>
+</Layout>

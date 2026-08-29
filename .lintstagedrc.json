@@ -1,0 +1,3 @@
+{
+  "*.{astro,ts,tsx,js,css,md,json}": ["prettier --write"]
+}

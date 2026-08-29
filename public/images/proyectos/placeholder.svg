@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e6f1fb"/>
+  <path d="M0 220 C80 180 140 240 220 200 C280 172 320 210 400 190 L400 300 L0 300 Z" fill="#8fc95a" opacity="0.5"/>
+  <text x="200" y="150" font-family="sans-serif" font-size="16" fill="#4a4a44" text-anchor="middle">Foto pendiente</text>
+</svg>

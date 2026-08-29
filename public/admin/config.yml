@@ -1,0 +1,100 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Editorial workflow: los cambios quedan como "borrador" y se revisan antes
+# de publicarse en el sitio en vivo — evita que un cambio accidental se
+# publique directo a producción.
+publish_mode: editorial_workflow
+
+media_folder: "public/images/proyectos"
+public_folder: "/images/proyectos"
+
+collections:
+  - name: "proyectos"
+    label: "Proyectos (galería con foto)"
+    folder: "src/content/proyectos"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nombre", name: "nombre", widget: "string" }
+      - { label: "Ubicación", name: "ubicacion", widget: "string" }
+      - { label: "Descripción", name: "descripcion", widget: "text" }
+      - { label: "Foto", name: "imagen", widget: "image" }
+
+  - name: "servicios"
+    label: "Servicios"
+    folder: "src/content/servicios"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nombre del servicio", name: "nombre", widget: "string" }
+      - {
+          label: "Destacado (aparece más grande, uno solo recomendado)",
+          name: "destacado",
+          widget: "boolean",
+          default: false,
+        }
+      - { label: "Resumen (1-2 líneas)", name: "resumen", widget: "text" }
+      - { label: "Detalle (una línea por punto)", name: "detalle", widget: "list" }
+      - {
+          label: "Ícono",
+          name: "icono",
+          widget: "select",
+          hint: "Nombre de ícono de tabler-icons.io, ej. ti-plant-2",
+          options:
+            [
+              "ti-plant-2",
+              "ti-trees",
+              "ti-droplet",
+              "ti-tool",
+              "ti-route",
+              "ti-building",
+              "ti-truck",
+              "ti-clipboard-check",
+            ],
+        }
+
+  - name: "empresa"
+    label: "Datos de contacto"
+    files:
+      - label: "Información de la empresa"
+        name: "datos"
+        file: "src/content/empresa.json"
+        format: "json"
+        fields:
+          - { label: "Nombre legal", name: "nombre", widget: "string" }
+          - { label: "Eslogan", name: "eslogan", widget: "string" }
+          - { label: "Teléfono / celular principal", name: "telefono", widget: "string" }
+          - { label: "Teléfono fijo", name: "telefonoFijo", widget: "string" }
+          - { label: "Correo", name: "correo", widget: "string" }
+          - { label: "Dirección", name: "direccion", widget: "text" }
+          - { label: "Nota de cobertura", name: "notaUbicacion", widget: "string" }
+          - { label: "Años de experiencia (texto)", name: "anosExperiencia", widget: "string" }
+
+  - name: "nosotros"
+    label: "Nosotros (misión, visión, clientes)"
+    files:
+      - label: "Contenido de Nosotros"
+        name: "datos"
+        file: "src/content/nosotros.json"
+        format: "json"
+        fields:
+          - { label: "¿Quiénes somos?", name: "quienesSomos", widget: "text" }
+          - { label: "Misión", name: "mision", widget: "text" }
+          - { label: "Visión", name: "vision", widget: "text" }
+          - label: "Valores"
+            name: "valores"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Detalle", name: "detalle", widget: "string" }
+          - { label: "Filosofía (una línea por punto)", name: "filosofia", widget: "list" }
+          - { label: "Clientes (nombre por línea)", name: "clientes", widget: "list" }
+          - {
+              label: "Proyectos de referencia (sin foto, una línea por punto)",
+              name: "proyectosReferencia",
+              widget: "list",
+            }

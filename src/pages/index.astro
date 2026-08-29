@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/Boton.astro";
+import RoadToGreen from "../components/RoadToGreen.astro";
+import TarjetaServicio from "../components/TarjetaServicio.astro";
+import TarjetaProyecto from "../components/TarjetaProyecto.astro";
+import { empresa, mision } from "../data/site";
+import { getCollection } from "astro:content";
+
+const serviciosDestacados = (await getCollection("servicios")).slice(0, 3).map((s) => s.data);
+const todosProyectos = await getCollection("proyectos");
+const proyectosDestacados = todosProyectos.slice(0, 2).map((p) => p.data);
+---
+
+<Layout title="Inicio">
+  <section class="bg-navy-900 text-white">
+    <div
+      class="max-w-6xl mx-auto px-5 pt-16 pb-10 md:pt-24 md:pb-14 grid md:grid-cols-2 gap-10 items-center"
+    >
+      <div>
+        <p class="text-green-300 text-sm font-medium tracking-wide uppercase mb-3">
+          {empresa.anosExperiencia} en el mercado dominicano
+        </p>
+        <h1 class="font-display text-4xl md:text-5xl leading-tight mb-5">
+          Donde termina la carretera, <span class="text-green-300">empieza el área verde</span>
+        </h1>
+        <p class="text-white/80 text-base md:text-lg mb-8 max-w-md">
+          {empresa.eslogan}. Trabajos ejecutados para Odebrecht, academias de béisbol de Grandes
+          Ligas, y hoteles Bahía Príncipe, entre otros.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Boton href="/contacto" icono="ti-clipboard-text">Solicitar servicio</Boton>
+          <Boton href="/proyectos" variante="outline" icono="ti-photo">Ver proyectos</Boton>
+        </div>
+      </div>
+      <div class="reveal grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-navy-800 p-5 aspect-square flex flex-col justify-end">
+          <i class="ti ti-plant-2 text-3xl text-green-300 mb-2" aria-hidden="true"></i>
+          <p class="text-sm text-white/80">Hidrosiembra</p>
+        </div>
+        <div class="rounded-2xl bg-navy-800 p-5 aspect-square flex flex-col justify-end mt-6">
+          <i class="ti ti-trees text-3xl text-green-300 mb-2" aria-hidden="true"></i>
+          <p class="text-sm text-white/80">Paisajismo</p>
+        </div>
+        <div class="rounded-2xl bg-navy-800 p-5 aspect-square flex flex-col justify-end -mt-6">
+          <i class="ti ti-droplet text-3xl text-green-300 mb-2" aria-hidden="true"></i>
+          <p class="text-sm text-white/80">Sistemas de riego</p>
+        </div>
+        <div class="rounded-2xl bg-navy-800 p-5 aspect-square flex flex-col justify-end">
+          <i class="ti ti-tool text-3xl text-green-300 mb-2" aria-hidden="true"></i>
+          <p class="text-sm text-white/80">Jardinería y mantenimiento</p>
+        </div>
+      </div>
+    </div>
+    <RoadToGreen />
+  </section>
+
+  <section class="max-w-6xl mx-auto px-5 py-16">
+    <div class="flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="text-green-700 text-sm font-medium uppercase tracking-wide mb-2">Servicios</p>
+        <h2 class="font-display text-3xl text-navy-900">Lo que hacemos</h2>
+      </div>
+      <a
+        href="/servicios"
+        class="text-navy-600 text-sm font-medium hover:text-navy-900 whitespace-nowrap"
+      >
+        Ver todos →
+      </a>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      {serviciosDestacados.map((s) => <TarjetaServicio servicio={s} />)}
+    </div>
+  </section>
+
+  <section class="bg-white border-y border-asphalt-300/40">
+    <div class="max-w-6xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <p class="text-green-700 text-sm font-medium uppercase tracking-wide mb-2">Nosotros</p>
+        <h2 class="font-display text-3xl text-navy-900 mb-4">Nuestra misión</h2>
+        <p class="text-asphalt-700 mb-6">{mision}</p>
+        <a href="/nosotros" class="text-navy-600 text-sm font-medium hover:text-navy-900">
+          Conocer más sobre nosotros →
+        </a>
+      </div>
+      <div class="reveal rounded-2xl bg-green-100 p-8">
+        <i class="ti ti-leaf text-4xl text-green-700 mb-3" aria-hidden="true"></i>
+        <p class="font-display text-xl text-navy-900">
+          "Le busca la vuelta a lo que le pongan" — capacidad de resolver lo que el proyecto exija.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-5 py-16">
+    <div class="flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="text-green-700 text-sm font-medium uppercase tracking-wide mb-2">Proyectos</p>
+        <h2 class="font-display text-3xl text-navy-900">Trabajos ejecutados</h2>
+      </div>
+      <a
+        href="/proyectos"
+        class="text-navy-600 text-sm font-medium hover:text-navy-900 whitespace-nowrap"
+      >
+        Ver galería →
+      </a>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      {proyectosDestacados.map((p) => <TarjetaProyecto proyecto={p} />)}
+    </div>
+  </section>
+
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-5 py-16 text-center">
+      <h2 class="font-display text-3xl mb-4">¿Tienes un proyecto en mente?</h2>
+      <p class="text-white/80 mb-8 max-w-lg mx-auto">
+        Solicita el servicio que necesitas o llama directo — sin trámites, sin cuentas que crear.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <Boton href="/contacto" icono="ti-clipboard-text">Solicitar servicio</Boton>
+        <Boton href={empresa.telefonoHref} variante="outline" icono="ti-phone">
+          Llamar {empresa.telefono}
+        </Boton>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal } from "../scripts/reveal";
+    initReveal();
+  </script>
+</Layout>

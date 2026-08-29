@@ -1,0 +1,84 @@
+---
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/contacto", label: "Contacto" },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 bg-navy-900 text-white">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      <span class="bg-white rounded-lg px-2.5 py-1.5 inline-flex items-center">
+        <img src="/images/logo.png" alt="Semali, S.R.L." class="h-8 w-auto" />
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={[
+              "transition-colors hover:text-green-300",
+              current === l.href ? "text-green-300" : "text-white/85",
+            ]}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+      <a
+        href="tel:+18094813055"
+        class="ml-2 inline-flex items-center gap-2 rounded-full bg-green-500 hover:bg-green-700 transition-colors text-white text-sm font-medium px-4 py-2"
+      >
+        <i class="ti ti-phone text-base" aria-hidden="true"></i>
+        Llamar
+      </a>
+    </nav>
+
+    <button
+      id="menu-btn"
+      class="md:hidden p-2 -mr-2"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menú"
+    >
+      <i class="ti ti-menu-2 text-2xl" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="md:hidden hidden flex-col bg-navy-800 px-5 py-3 gap-1">
+    {
+      links.map((l) => (
+        <a
+          href={l.href}
+          class="block py-2.5 text-sm text-white/90 border-b border-white/10 last:border-none"
+        >
+          {l.label}
+        </a>
+      ))
+    }
+    <a href="tel:+18094813055" class="block py-2.5 text-sm text-green-300 font-medium">
+      <i class="ti ti-phone mr-2" aria-hidden="true"></i>809-481-3055
+    </a>
+  </nav>
+</header>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.1.0/tabler-icons.min.css"
+/>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+  });
+</script>

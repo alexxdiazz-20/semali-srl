@@ -1,0 +1,159 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { empresa } from "../data/site";
+---
+
+<Layout title="Contacto" description="Solicita un servicio o contacta a Semali, S.R.L.">
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-4xl mx-auto px-5 py-16 text-center">
+      <p class="text-green-300 text-sm font-medium uppercase tracking-wide mb-3">Contacto</p>
+      <h1 class="font-display text-4xl md:text-5xl">Solicita tu servicio</h1>
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-5 py-16 grid md:grid-cols-5 gap-10">
+    <div class="md:col-span-3">
+      <form
+        name="solicitud"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="empresa-web"
+        action="/gracias"
+        class="space-y-4"
+      >
+        <input type="hidden" name="form-name" value="solicitud" />
+        <p class="hidden">
+          <label>No llenar este campo: <input name="empresa-web" /></label>
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="nombre" class="block text-sm font-medium text-navy-900 mb-1">Nombre</label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              required
+              class="w-full rounded-lg border border-asphalt-300/60 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+          </div>
+          <div>
+            <label for="apellido" class="block text-sm font-medium text-navy-900 mb-1"
+              >Apellido</label
+            >
+            <input
+              id="apellido"
+              name="apellido"
+              type="text"
+              required
+              class="w-full rounded-lg border border-asphalt-300/60 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="correo" class="block text-sm font-medium text-navy-900 mb-1">Correo</label>
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            required
+            class="w-full rounded-lg border border-asphalt-300/60 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+          />
+        </div>
+
+        <div>
+          <label for="telefono" class="block text-sm font-medium text-navy-900 mb-1">Teléfono</label
+          >
+          <input
+            id="telefono"
+            name="telefono"
+            type="tel"
+            required
+            class="w-full rounded-lg border border-asphalt-300/60 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+          />
+        </div>
+
+        <div>
+          <label for="tipo" class="block text-sm font-medium text-navy-900 mb-1"
+            >Tipo de solicitud</label
+          >
+          <select
+            id="tipo"
+            name="tipo"
+            required
+            class="w-full rounded-lg border border-asphalt-300/60 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
+          >
+            <option value="">Selecciona una opción</option>
+            <option value="Solicitar servicio">Solicitar servicio</option>
+            <option value="Entrevista de trabajo">Entrevista de trabajo</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="mensaje" class="block text-sm font-medium text-navy-900 mb-1">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            required
+            class="w-full rounded-lg border border-asphalt-300/60 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="boton-brillo relative overflow-hidden w-full sm:w-auto rounded-full bg-green-500 hover:bg-green-700 text-white text-sm font-medium px-6 py-3 transition-colors active:scale-95 duration-150"
+        >
+          Enviar solicitud
+        </button>
+      </form>
+    </div>
+
+    <div class="md:col-span-2">
+      <div class="rounded-2xl bg-navy-100 p-6 sticky top-24">
+        <p class="text-sm text-asphalt-700 mb-4">¿Prefieres no escribir? Llama directo:</p>
+        <a
+          href={empresa.telefonoHref}
+          class="inline-flex items-center gap-2 w-full justify-center rounded-full bg-navy-900 text-white text-sm font-medium px-5 py-3 hover:bg-navy-800 transition-colors mb-3"
+        >
+          <i class="ti ti-phone" aria-hidden="true"></i>
+          {empresa.telefono}
+        </a>
+        <a
+          href={`mailto:${empresa.correo}`}
+          class="inline-flex items-center gap-2 w-full justify-center rounded-full border border-navy-900 text-navy-900 text-sm font-medium px-5 py-3 hover:bg-navy-900 hover:text-white transition-colors"
+        >
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          {empresa.correo}
+        </a>
+        <p class="text-xs text-asphalt-700 mt-4">
+          <i class="ti ti-map-pin text-green-500" aria-hidden="true"></i>
+          {empresa.direccion}. {empresa.notaUbicacion}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .boton-brillo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 60%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+    .boton-brillo:hover::after,
+    .boton-brillo:focus-visible::after {
+      transform: translateX(120%);
+    }
+  </style>
+</Layout>

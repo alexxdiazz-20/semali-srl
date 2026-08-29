@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TarjetaProyecto from "../components/TarjetaProyecto.astro";
+import { getCollection } from "astro:content";
+import { proyectosReferencia } from "../data/site";
+
+const proyectos = (await getCollection("proyectos")).map((p) => p.data);
+---
+
+<Layout title="Proyectos" description="Proyectos ejecutados por Semali, S.R.L.">
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-4xl mx-auto px-5 py-16 text-center">
+      <p class="text-green-300 text-sm font-medium uppercase tracking-wide mb-3">Proyectos</p>
+      <h1 class="font-display text-4xl md:text-5xl">Trabajos ejecutados</h1>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-5 py-16">
+    <p class="text-sm text-asphalt-700 mb-8 max-w-xl">
+      Fotos reales de trabajos de hidrosiembra en proceso. Esta galería se actualiza directamente
+      desde el panel de administración a medida que se agregan más proyectos.
+    </p>
+    <div class="grid sm:grid-cols-2 gap-5">
+      {proyectos.map((p) => <TarjetaProyecto proyecto={p} />)}
+    </div>
+  </section>
+
+  <section class="bg-white border-y border-asphalt-300/40">
+    <div class="max-w-4xl mx-auto px-5 py-16">
+      <h2 class="font-display text-3xl text-navy-900 mb-2 text-center">Proyectos de referencia</h2>
+      <p class="text-sm text-asphalt-700 text-center mb-8">
+        Algunos de los trabajos ejecutados a lo largo de más de 15 años.
+      </p>
+      <ul class="space-y-3 max-w-2xl mx-auto">
+        {
+          proyectosReferencia.map((p) => (
+            <li class="reveal flex items-start gap-3 rounded-xl bg-green-100 px-4 py-3">
+              <i class="ti ti-map-pin-check text-green-700 mt-0.5 shrink-0" aria-hidden="true" />
+              <span class="text-sm text-navy-900">{p}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal } from "../scripts/reveal";
+    initReveal();
+  </script>
+</Layout>

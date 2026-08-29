@@ -1,0 +1,50 @@
+{
+  "quienesSomos": "Semali, S.R.L. es una empresa con más de 15 años en el mercado dominicano, especializada en hidrosiembra, paisajismo, sistemas de riego y jardinería. Ofrecemos un trato personalizado que da la confianza para ejecutar los proyectos que nuestros clientes tienen en mente, con la certeza de que lo mejor para ellos es lo mejor para nosotros.",
+  "mision": "Proveer soluciones de hidrosiembra, paisajismo, riego y jardinería con la más alta calidad, sirviendo con rapidez y profesionalismo, y actuando siempre con ética e integridad hacia clientes y equipo.",
+  "vision": "Ser la empresa de preferencia en hidrosiembra, paisajismo y sistemas de riego en República Dominicana, aportando nuevas tecnologías, servicio y confianza que apoyen los objetivos de cada cliente.",
+  "valores": [
+    {
+      "titulo": "Excelencia",
+      "detalle": "Cada proyecto se ejecuta con los más altos estándares de calidad."
+    },
+    {
+      "titulo": "Liderazgo",
+      "detalle": "Más de 15 años como referencia en hidrosiembra y paisajismo en el país."
+    },
+    {
+      "titulo": "Innovación",
+      "detalle": "Desarrollo de nuevas técnicas y tecnologías de riego y jardinería."
+    },
+    {
+      "titulo": "Compromiso a largo plazo",
+      "detalle": "Invertimos en relaciones de trabajo duraderas con constructoras e instituciones."
+    }
+  ],
+  "filosofia": [
+    "El compromiso con el éxito de cada organización con la que trabajamos.",
+    "El desarrollo de nuestras habilidades técnicas para cumplir juntos una meta determinada.",
+    "El crecimiento basado en la excelencia, el liderazgo y la innovación."
+  ],
+  "clientes": [
+    "Constructora Rizek",
+    "Constructora Alba Sánchez",
+    "Constructora Compreica",
+    "Club Casa España",
+    "Iglesia de los Mormones",
+    "Consorcio Remix",
+    "Consorcio Odebrecht",
+    "Civilmek & Asociados",
+    "Constructora Vargsang"
+  ],
+  "proyectosReferencia": [
+    "4 estadios de béisbol — Academia de los Mets de Nueva York",
+    "2 estadios de béisbol — Academia de los Cachorros de Chicago",
+    "2 estadios de béisbol — Academia de los Rojos de Cincinnati y Diamondbacks de Arizona",
+    "2 estadios de béisbol — Academia de los Piratas de Pittsburgh",
+    "2 estadios de béisbol — Academia de Marlins de Florida y Blue Jays de Toronto",
+    "Mantenimiento del campo de golf del Santo Domingo Country Club",
+    "Mantenimiento del Estadio Quisqueya",
+    "Sistemas de riego de los jardines de la Iglesia de Jesucristo de los Santos de los Últimos Días",
+    "Área verde de Hoteles Bahía Príncipe — Punta Cana, La Romana y Samaná"
+  ]
+}
