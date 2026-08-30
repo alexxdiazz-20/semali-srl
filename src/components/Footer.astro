@@ -35,7 +35,13 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
-  <div class="border-t border-white/10 py-4 text-center text-xs text-white/40">
-    © {year} Semali, S.R.L. Todos los derechos reservados.
+  <div
+    class="border-t border-white/10 py-4 flex items-center justify-center gap-4 text-xs text-white/40"
+  >
+    <span>© {year} Semali, S.R.L. Todos los derechos reservados.</span>
+    <a href="/admin" class="hover:text-white/70 flex items-center gap-1">
+      <i class="ti ti-settings" aria-hidden="true"></i>
+      Administración
+    </a>
   </div>
 </footer>
