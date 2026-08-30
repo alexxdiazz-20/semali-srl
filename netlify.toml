@@ -3,7 +3,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
 
 # Una sola regla de seguridad para todo el sitio — Netlify envía todas las
 # reglas que apliquen a una ruta al mismo tiempo, así que tener dos CSP
