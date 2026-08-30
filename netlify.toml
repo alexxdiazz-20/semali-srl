@@ -5,7 +5,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Headers de seguridad servidos por el CDN de Netlify — sin servidor propio que mantener.
+# Una sola regla de seguridad para todo el sitio — Netlify envía todas las
+# reglas que apliquen a una ruta al mismo tiempo, así que tener dos CSP
+# distintas para "/*" y "/admin/*" hace que el navegador combine ambas y
+# se quede con la más estricta. Por eso unificamos todo aquí, agregando lo
+# que el panel /admin necesita (unpkg.com, DecapBridge, GitHub).
 [[headers]]
   for = "/*"
   [headers.values]
@@ -14,7 +18,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self'; connect-src 'self' https://api.netlify.com"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://unpkg.com; connect-src 'self' https://api.netlify.com https://auth.decapbridge.com https://gateway.decapbridge.com https://api.github.com; worker-src 'self' blob:"
 
 [[redirects]]
   from = "/admin/*"
