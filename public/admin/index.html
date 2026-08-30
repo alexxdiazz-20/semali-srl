@@ -3,22 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
-    <title>Panel de administración · Semali SRL</title>
-    <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <title>Panel de administración · Semali S.R.L.</title>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-    <script>
-      // Redirige al login de Netlify Identity si el usuario no ha iniciado sesión.
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", (user) => {
-          if (!user) {
-            window.netlifyIdentity.on("login", () => {
-              document.location.href = "/admin/";
-            });
-          }
-        });
-      }
-    </script>
+    <script src="https://unpkg.com/decap-cms@^3.9.0/dist/decap-cms.js"></script>
   </body>
 </html>
