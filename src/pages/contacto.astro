@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 import { empresa } from "../data/site";
 ---
 
@@ -118,18 +119,18 @@ import { empresa } from "../data/site";
           href={empresa.telefonoHref}
           class="inline-flex items-center gap-2 w-full justify-center rounded-full bg-navy-900 text-white text-sm font-medium px-5 py-3 hover:bg-navy-800 transition-colors mb-3"
         >
-          <i class="ti ti-phone" aria-hidden="true"></i>
+          <Icon name="ti-phone" class="w-4 h-4" />
           {empresa.telefono}
         </a>
         <a
           href={`mailto:${empresa.correo}`}
           class="inline-flex items-center gap-2 w-full justify-center rounded-full border border-navy-900 text-navy-900 text-sm font-medium px-5 py-3 hover:bg-navy-900 hover:text-white transition-colors"
         >
-          <i class="ti ti-mail" aria-hidden="true"></i>
+          <Icon name="ti-mail" class="w-4 h-4" />
           {empresa.correo}
         </a>
         <p class="text-xs text-asphalt-700 mt-4">
-          <i class="ti ti-map-pin text-green-500" aria-hidden="true"></i>
+          <Icon name="ti-map-pin" class="w-4 h-4 text-green-500 inline" />
           {empresa.direccion}. {empresa.notaUbicacion}
         </p>
       </div>

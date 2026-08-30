@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/nosotros", label: "Nosotros" },
@@ -35,7 +36,7 @@ const current = Astro.url.pathname;
         href="tel:+18094813055"
         class="ml-2 inline-flex items-center gap-2 rounded-full bg-green-500 hover:bg-green-700 transition-colors text-white text-sm font-medium px-4 py-2"
       >
-        <i class="ti ti-phone text-base" aria-hidden="true"></i>
+        <Icon name="ti-phone" class="w-4 h-4" />
         Llamar
       </a>
     </nav>
@@ -47,6 +48,7 @@ const current = Astro.url.pathname;
       aria-controls="mobile-menu"
       aria-label="Abrir menú"
     >
+      <!-- SVG en línea: no depende de una fuente externa que se pueda bloquear -->
       <svg
         id="menu-icon-open"
         width="26"
@@ -90,15 +92,10 @@ const current = Astro.url.pathname;
       ))
     }
     <a href="tel:+18094813055" class="block py-2.5 text-sm text-green-300 font-medium">
-      <i class="ti ti-phone mr-2" aria-hidden="true"></i>809-481-3055
+      <Icon name="ti-phone" class="w-4 h-4 inline mr-2" />809-481-3055
     </a>
   </nav>
 </header>
-
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.1.0/tabler-icons.min.css"
-/>
 
 <script>
   const btn = document.getElementById("menu-btn");

@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import TarjetaProyecto from "../components/TarjetaProyecto.astro";
+import Icon from "../components/Icon.astro";
 import { getCollection } from "astro:content";
 import { proyectosReferencia } from "../data/site";
 
@@ -35,7 +36,7 @@ const proyectos = (await getCollection("proyectos")).map((p) => p.data);
         {
           proyectosReferencia.map((p) => (
             <li class="reveal flex items-start gap-3 rounded-xl bg-green-100 px-4 py-3">
-              <i class="ti ti-map-pin-check text-green-700 mt-0.5 shrink-0" aria-hidden="true" />
+              <Icon name="ti-map-pin-check" class="w-5 h-5 text-green-700 mt-0.5 shrink-0" />
               <span class="text-sm text-navy-900">{p}</span>
             </li>
           ))

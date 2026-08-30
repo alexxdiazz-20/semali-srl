@@ -1,0 +1,63 @@
+---
+// Componente de ícono compartido: dibuja íconos en SVG directo en el HTML,
+// sin depender de una fuente externa (que a veces no carga por bloqueadores
+// de anuncios o problemas de red). Agrega una entrada nueva a "icons" si
+// necesitas un ícono que no está en la lista.
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = "w-5 h-5" } = Astro.props;
+
+const icons: Record<string, string> = {
+  "ti-phone":
+    '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+  "ti-mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  "ti-map-pin":
+    '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+  "ti-map-pin-check":
+    '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><path d="m9.5 9 2 2 3-3"/>',
+  "ti-settings":
+    '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  "ti-circle-check": '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5"/>',
+  "ti-leaf":
+    '<path d="M12 21c0-5 3-7 7-8-1 6-3 8-7 8Z"/><path d="M5 13c0-6 5-10 12-10-1 8-6 12-12 10Z"/>',
+  "ti-target-arrow":
+    '<circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="3.2"/><path d="M15 9 21 3M17 3h4v4"/>',
+  "ti-telescope":
+    '<path d="M3 17 14 8l3 3-11 9-3-3Z"/><path d="m14 8 3-3 4 4-3 3"/><circle cx="7" cy="17" r="2"/>',
+  "ti-check": '<polyline points="4 12 9 17 20 6"/>',
+  "ti-clipboard-text":
+    '<rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 12h6M9 16h4"/>',
+  "ti-photo":
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',
+  "ti-plant-2":
+    '<path d="M12 21c0-5 3-7 7-8-1 6-3 8-7 8Z"/><path d="M12 21c0-6-3-9-8-10 1 7 4 10 8 10Z"/><path d="M12 21V9"/>',
+  "ti-trees": '<path d="M12 3 7 10h2l-3 6h4v5h4v-5h4l-3-6h2Z"/>',
+  "ti-droplet": '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/>',
+  "ti-tool":
+    '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 1 5.4-5.4L21 6l-3-3-3.3 3.3Z"/>',
+  "ti-route":
+    '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 4-4v-2a4 4 0 0 0-4-4H8"/>',
+  "ti-building":
+    '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M9 8h.01M12 8h.01M15 8h.01M9 12h.01M12 12h.01M15 12h.01"/>',
+  "ti-truck":
+    '<rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="6.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/>',
+  "ti-clipboard-check":
+    '<rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 13l2 2 4-4"/>',
+};
+
+const path = icons[name] ?? icons["ti-tool"];
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={path}
+/>

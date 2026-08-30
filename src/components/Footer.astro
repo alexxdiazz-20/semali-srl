@@ -1,5 +1,6 @@
 ---
 import { empresa } from "../data/site";
+import Icon from "./Icon.astro";
 const year = new Date().getFullYear();
 ---
 
@@ -14,15 +15,15 @@ const year = new Date().getFullYear();
     <div>
       <p class="text-white font-medium mb-2">Contacto</p>
       <p class="flex items-center gap-2 mb-1">
-        <i class="ti ti-phone" aria-hidden="true"></i>
+        <Icon name="ti-phone" class="w-4 h-4" />
         <a href={empresa.telefonoHref} class="hover:text-green-300">{empresa.telefono}</a>
       </p>
       <p class="flex items-center gap-2 mb-1">
-        <i class="ti ti-mail" aria-hidden="true"></i>
+        <Icon name="ti-mail" class="w-4 h-4" />
         <a href={`mailto:${empresa.correo}`} class="hover:text-green-300">{empresa.correo}</a>
       </p>
       <p class="flex items-start gap-2">
-        <i class="ti ti-map-pin mt-0.5" aria-hidden="true"></i>
+        <Icon name="ti-map-pin" class="w-4 h-4 mt-0.5" />
         <span>{empresa.direccion}</span>
       </p>
     </div>
@@ -40,7 +41,7 @@ const year = new Date().getFullYear();
   >
     <span>© {year} Semali, S.R.L. Todos los derechos reservados.</span>
     <a href="/admin" class="hover:text-white/70 flex items-center gap-1">
-      <i class="ti ti-settings" aria-hidden="true"></i>
+      <Icon name="ti-settings" class="w-4 h-4" />
       Administración
     </a>
   </div>

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
 interface Props {
   servicio: CollectionEntry<"servicios">["data"];
 }
@@ -20,7 +21,7 @@ const { servicio } = Astro.props;
       servicio.destacado ? "bg-green-500 text-white" : "bg-navy-100 text-navy-600",
     ]}
   >
-    <i class={`ti ${servicio.icono} text-2xl`} aria-hidden="true"></i>
+    <Icon name={servicio.icono} class="w-6 h-6" />
   </div>
   {
     servicio.destacado && (
@@ -35,7 +36,7 @@ const { servicio } = Astro.props;
     {
       servicio.detalle.map((d) => (
         <li class="text-sm text-asphalt-700 flex items-start gap-2">
-          <i class="ti ti-check text-green-500 mt-0.5 shrink-0" aria-hidden="true" />
+          <Icon name="ti-check" class="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
           {d}
         </li>
       ))
