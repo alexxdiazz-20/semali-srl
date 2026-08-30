@@ -42,12 +42,39 @@ const current = Astro.url.pathname;
 
     <button
       id="menu-btn"
-      class="md:hidden p-2 -mr-2"
+      class="md:hidden flex items-center justify-center w-11 h-11 -mr-2 rounded-lg hover:bg-white/10"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Abrir menú"
     >
-      <i class="ti ti-menu-2 text-2xl" aria-hidden="true"></i>
+      <svg
+        id="menu-icon-open"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg
+        id="menu-icon-close"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        class="hidden"
+      >
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
+      </svg>
     </button>
   </div>
 
@@ -76,9 +103,14 @@ const current = Astro.url.pathname;
 <script>
   const btn = document.getElementById("menu-btn");
   const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("menu-icon-open");
+  const iconClose = document.getElementById("menu-icon-close");
   btn?.addEventListener("click", () => {
-    const isOpen = menu?.classList.toggle("hidden") === false;
+    const nowHidden = menu?.classList.toggle("hidden");
+    const isOpen = nowHidden === false;
     btn.setAttribute("aria-expanded", String(isOpen));
     btn.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+    iconOpen?.classList.toggle("hidden", isOpen);
+    iconClose?.classList.toggle("hidden", !isOpen);
   });
 </script>
